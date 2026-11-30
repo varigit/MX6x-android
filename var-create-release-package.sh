@@ -306,7 +306,7 @@ create_tar_zst() {
   base="$(basename -- "${src_dir}")"
 
   out_file="${1:-${parent}/${base}.tar.zst}"
-  level="${ZSTD_LEVEL:-19}"
+  level="${ZSTD_LEVEL:-21}"
   threads="${ZSTD_THREADS:-0}"
 
   rm -f "${out_file}"
@@ -315,7 +315,7 @@ create_tar_zst() {
   echo "From     : ${src_dir}"
 
   tar -C "${parent}" -cf - "${base}" \
-    | zstd -"${level}" -T"${threads}" -o "${out_file}"
+    | zstd -"${level}" -T"${threads}" --ultra -o "${out_file}"
 }
 
 if [ -d "${ART_ROOT}" ]; then
